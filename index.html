@@ -353,7 +353,7 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center}
 .ph-txt b{font-weight:900;letter-spacing:-.03em;text-transform:uppercase;font-size:1.5em}
 .ph-txt span{font-weight:600;opacity:.85}
 .sh{position:absolute;left:0;top:50%;height:var(--ch);margin-top:calc(var(--ch) * -.5);-webkit-backface-visibility:hidden;backface-visibility:hidden}
-.sh.sp{display:flex;align-items:center;gap:6px;padding:10px 0;box-sizing:border-box;writing-mode:vertical-rl;font-size:max(9px,calc(var(--sw) * .6));font-weight:500;letter-spacing:.01em;white-space:nowrap;overflow:hidden;backface-visibility:visible;-webkit-backface-visibility:visible}
+.sh.sp{display:flex;align-items:center;gap:6px;padding:10px 0;box-sizing:border-box;writing-mode:vertical-rl;font-size:max(8px,calc(var(--sw) * .62));font-weight:500;letter-spacing:.01em;white-space:nowrap;overflow:hidden;backface-visibility:visible;-webkit-backface-visibility:visible}
 .sh.sp b{font-weight:700;flex:none}
 .sh.sp i{font-style:normal;opacity:.55;flex:none}
 .sh.sp span{flex:0 1 auto;min-height:0;overflow:hidden;text-overflow:ellipsis}
@@ -1744,8 +1744,8 @@ function exSize(){
   EX.W=st.clientWidth; EX.H=st.clientHeight;
   const land=EX.W>EX.H;
   EX.S=Math.round(Math.min(EX.W*.7,EX.H*.54,360));
-  EX.CH=Math.round(Math.min(EX.H*(land?.74:.62),EX.W*(land?.5:.66),400));
-  EX.SW=Math.max(13,Math.round(EX.CH*.042));
+  EX.CH=Math.round(Math.min(EX.H*(land?.8:.62),EX.W*(land?.62:.66),460));
+  EX.SW=Math.max(10,Math.round(EX.CH*.03));
   st.dataset.view=EX.view;
   w.style.setProperty('--s',EX.S+'px'); w.style.setProperty('--ch',EX.CH+'px'); w.style.setProperty('--sw',EX.SW+'px');
   w.style.setProperty('--fs',(EX.view==='crate'?EX.S:EX.CH)*.062+'px');
@@ -1789,6 +1789,16 @@ function exNode(i){
   }
   $('#ex-world').appendChild(el); EX.nodes.set(i,el); return el;
 }
+let _hapEl=null,_hapT=0;
+function exTick1(){
+  const now=performance.now(); if(now-_hapT<45) return; _hapT=now;
+  try{ if(navigator.vibrate&&navigator.vibrate(6)) return }catch(e){}
+  try{
+    if(!_hapEl){ const l=document.createElement('label'); l.setAttribute('aria-hidden','true'); l.style.cssText='position:fixed;left:-99px;top:-99px;opacity:0;pointer-events:none';
+      const i=document.createElement('input'); i.type='checkbox'; i.setAttribute('switch',''); l.appendChild(i); document.body.appendChild(l); _hapEl=l }
+    _hapEl.click();
+  }catch(e){}
+}
 function exRender(){
   const n=EX.list, N=n.length, pos=EX.pos, world=$('#ex-world');
   if(!N){ if(!world.querySelector('.ex-empty')){EX.nodes.clear();world.innerHTML='<div class="ex-empty">Nothing matches</div>'} $('#ex-cap').innerHTML=''; return }
@@ -1823,6 +1833,7 @@ function exRender(){
   }
   EX.nodes.forEach((nd,i)=>{if(!keep.has(i)){nd.remove();EX.nodes.delete(i)}});
   const ci=clamp(Math.round(pos),0,N-1), r=n[ci], cap=$('#ex-cap');
+  if(EX._ci!==undefined&&EX._ci!==ci) exTick1(); EX._ci=ci;
   if(cap.dataset.i!==String(ci)+':'+N){ cap.dataset.i=ci+':'+N; cap.innerHTML=`<b>${esc(r.artist)}</b><span>${esc(r.title)}</span><i>${ci+1} / ${N}</i>`;
     const L=EX.L[ci]; if(L!==EX.az){EX.az=L;$$('#ex-az button').forEach(b=>b.classList.toggle('on',b.dataset.l===L))} }
 }
