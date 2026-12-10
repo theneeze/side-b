@@ -363,10 +363,9 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center}
 .ex-item .face::before{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.22),rgba(255,255,255,0) 38%,rgba(255,255,255,0) 64%,rgba(255,255,255,.09))}
 .dk{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:3}
 .ex-item .tab{position:absolute;left:9%;top:-19px;height:19px;min-width:34px;padding:0 9px;background:var(--accent);color:#0c0c0c;font:800 12px/19px "Inter Tight",system-ui,sans-serif;letter-spacing:.04em;text-align:center}
-.ex-stage[data-view="crate"]{background:radial-gradient(ellipse 72% 18% at 50% 93%,rgba(0,0,0,.16),transparent 70%)}
 .sh.sp{background-image:linear-gradient(90deg,rgba(255,255,255,.1),rgba(255,255,255,0) 45%,rgba(0,0,0,.13))}
 .sh.sp code{margin-top:auto;flex:none;font:500 .85em ui-monospace,SFMono-Regular,Menlo,monospace;opacity:.7;letter-spacing:.02em}
-.sh .lt{position:absolute;left:0;top:-22px;font-style:normal;font-size:14px;font-weight:500;color:var(--text2)}
+.sh.lt{height:auto;margin-top:calc(var(--ch) * -.5 - 30px);font-style:normal;font-size:16px;font-weight:500;color:var(--text2);white-space:nowrap}
 .ex-empty{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-weight:600}
 .ex-cap{text-align:center;padding:6px 16px 2px;line-height:1.15;min-height:64px}
 .ex-cap b{display:block;font-size:20px;font-weight:900;letter-spacing:-.02em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1744,7 +1743,7 @@ function exSize(){
   EX.W=st.clientWidth; EX.H=st.clientHeight;
   const land=EX.W>EX.H;
   EX.S=Math.round(Math.min(EX.W*.7,EX.H*.54,360));
-  EX.CH=Math.round(Math.min(EX.H*(land?.8:.62),EX.W*(land?.62:.66),460));
+  EX.CH=Math.round(Math.min(EX.H*(land?.76:.62),EX.W*(land?.62:.66),460));
   EX.SW=Math.max(10,Math.round(EX.CH*.03));
   st.dataset.view=EX.view;
   w.style.setProperty('--s',EX.S+'px'); w.style.setProperty('--ch',EX.CH+'px'); w.style.setProperty('--sw',EX.SW+'px');
@@ -1785,7 +1784,8 @@ function exNode(i){
     el.innerHTML=`<b>${esc(r.artist)}</b><i>•</i><span>${esc(r.title)}</span><code>${eraOf(r)||''}</code>`;
     cv.className='sh cv'; cv.innerHTML=`${art}<i class="dk"></i>`; cv.dataset.i=i;
     el._dk=cv.querySelector('.dk'); el._cv=cv; $('#ex-world').appendChild(cv);
-    const rm=el.remove.bind(el); el.remove=()=>{rm();cv.remove()};
+    let lt=null; if(first){ lt=document.createElement('em'); lt.className='sh lt'; lt.textContent=EX.L[i]; $('#ex-world').appendChild(lt); el._lt=lt }
+    const rm=el.remove.bind(el); el.remove=()=>{rm();cv.remove();if(lt)lt.remove()};
   }
   $('#ex-world').appendChild(el); EX.nodes.set(i,el); return el;
 }
@@ -1818,13 +1818,14 @@ function exRender(){
   }else{
     const W=EX.W, P=EX.CH*.27, lo=Math.max(0,a-11), hi=Math.min(N-1,a+12);
     for(let k=lo;k<=hi;k++){
-      const d=k-pos, ad=Math.abs(d), x=W/2+d*P; if(x<-EX.CH*.4||x>W+EX.CH*.4) continue;
+      const d=k-pos, ad=Math.abs(d), x=W/2+d*P+clamp(d,-1,1)*P*.9; if(x<-EX.CH*.4||x>W+EX.CH*.4) continue;
       const el=EX.nodes.get(k)||exNode(k); keep.add(k);
       const sw=exSW(k), sm=Math.min(1,ad/1.1), beta=90-18*sm*sm*(3-2*sm), right=d>0, cv=el._cv, CH=EX.CH, c=W/2, PP=1000;
       const z=(70*Math.max(0,1-ad)-ad*36).toFixed(1), zi=1000-Math.round(ad*10), org=c.toFixed(0)+'px 50%';
       if(el._o!==org){el._o=org;el.style.transformOrigin=org;cv.style.transformOrigin=org}
       /* perspective lives in each transform, so Safari cannot drop it */
       el.style.transform=`perspective(${PP}px) translate3d(${(x-sw/2).toFixed(1)}px,0,${z}px)`; el.style.zIndex=zi;
+      if(el._lt){ if(el._lt._o!==org){el._lt._o=org;el._lt.style.transformOrigin=org} el._lt.style.transform=el.style.transform; el._lt.style.opacity=ad>9?clamp(10.5-ad,0,1):'' }
       const hx=right?x-sw/2:x+sw/2, hl=right?CH:0;
       cv.style.transform=`perspective(${PP}px) translate3d(${(hx-c).toFixed(1)}px,0,${z}px) rotateY(${(right?-beta:beta).toFixed(2)}deg) translate3d(${(c-hl).toFixed(1)}px,0,0)`; cv.style.zIndex=zi;
       const dks=(Math.min(ad,8)*.03+(right?.07:0)).toFixed(2); if(el._dkv!==dks){el._dkv=dks;el._dk.style.opacity=dks}
