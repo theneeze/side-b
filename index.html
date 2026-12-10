@@ -330,6 +330,64 @@ textarea,.inp{width:100%;background:transparent;border:1px solid var(--ink);padd
   .tax-row.era,.tax-add.era{grid-template-columns:1fr 58px 58px 40px}
   .form-grid{grid-template-columns:1fr}
 }
+
+/* Explore: crate flip (portrait) and spine shelf (landscape) */
+.mode{grid-template-columns:repeat(3,1fr)}
+.explore{position:fixed;inset:0;z-index:120;background:var(--bg);display:none;flex-direction:column;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.explore.open{display:flex}
+.ex-bar{display:flex;gap:6px;align-items:center;padding:calc(10px + env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 10px max(14px,env(safe-area-inset-left));border-bottom:3px solid var(--ink)}
+.ex-bar .search{flex:1;min-width:0;height:40px;padding:0 10px;font-size:16px}
+.ex-bar .ghost{height:40px;padding:0 11px;flex:none}
+.ex-bar svg{width:16px;height:16px}
+.ex-stage{position:relative;flex:1;min-height:0;perspective:1600px;overflow:hidden;touch-action:none;cursor:grab}
+.ex-stage:active{cursor:grabbing}
+.ex-stage[data-view="crate"]{perspective-origin:50% -25%}
+.ex-stage[data-view="shelf"]{perspective:1500px}
+a.btn{text-decoration:none;display:inline-flex;align-items:center}
+.ex-world{position:absolute;inset:0;transform-style:preserve-3d}
+.ex-item{position:absolute;left:50%;top:50%;width:var(--s);height:var(--s);margin:calc(var(--s) * -.66) 0 0 calc(var(--s) * -.5);transform-origin:50% 100%}
+.ex-item .face{position:absolute;inset:0;background:var(--card);overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.12),0 18px 34px -14px rgba(0,0,0,.45)}
+.ex-item img,.sh img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none}
+.ph-txt{position:absolute;inset:0;padding:9%;display:flex;flex-direction:column;justify-content:flex-end;gap:.3em;background:hsl(var(--h) 42% 40%);color:#fff;font-size:var(--fs,18px);line-height:1.05;overflow:hidden}
+.ph-txt b{font-weight:900;letter-spacing:-.03em;text-transform:uppercase;font-size:1.5em}
+.ph-txt span{font-weight:600;opacity:.85}
+.sh{position:absolute;left:0;top:50%;width:var(--sw);height:var(--ch);margin-top:calc(var(--ch) * -.5);transform-style:preserve-3d}
+.sh .sp{position:absolute;inset:0;display:flex;align-items:center;gap:7px;padding:12px 0;writing-mode:vertical-rl;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;box-shadow:inset -1px 0 0 rgba(0,0,0,.25)}
+.sh .sp b{font-weight:800;flex:none}
+.sh .sp i{font-style:normal;opacity:.55;flex:none}
+.sh .sp span{flex:0 1 auto;min-height:0;overflow:hidden;text-overflow:ellipsis}
+.sh .cv{position:absolute;left:var(--sw);top:0;width:var(--ch);height:100%;transform-origin:0 50%;backface-visibility:hidden;background:var(--card);overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.1)}
+.sh .lt{position:absolute;left:2px;top:-24px;font-style:normal;font-size:13px;font-weight:800;color:var(--muted)}
+.ex-empty{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-weight:600}
+.ex-cap{text-align:center;padding:6px 16px 2px;line-height:1.15;min-height:64px}
+.ex-cap b{display:block;font-size:20px;font-weight:900;letter-spacing:-.02em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ex-cap span{display:block;font-size:14px;color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ex-cap i{display:block;font-style:normal;font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--muted);margin-top:3px}
+.ex-az{display:flex;padding:4px max(10px,env(safe-area-inset-left)) calc(8px + env(safe-area-inset-bottom))}
+.ex-az button{flex:1;min-width:0;font-size:12px;font-weight:700;color:var(--muted);padding:9px 0;touch-action:manipulation}
+.ex-az button.on{color:var(--accent);box-shadow:inset 0 -3px 0 var(--accent)}
+.exd{display:grid;grid-template-columns:132px 1fr;gap:16px;align-items:start}
+.exd .art{width:132px;height:132px;background:var(--card2);overflow:hidden;position:relative;--fs:13px}
+.exd .art img{width:100%;height:100%;object-fit:cover;display:block}
+.exd h3{margin-bottom:6px}
+.exd .by{font-weight:700;font-size:15px}
+.exd .meta{font-size:12px;color:var(--text2);margin-top:3px}
+.exd .tg{display:flex;flex-wrap:wrap;gap:3px;margin-top:10px}
+.exd .tg span{font-size:11px;font-weight:600;color:var(--text2);border:1px solid var(--line);padding:2px 6px}
+@media (orientation:landscape) and (max-height:520px){
+  .ex-bar{padding-top:calc(6px + env(safe-area-inset-top));padding-bottom:6px;border-bottom-width:2px}
+  .ex-bar .search,.ex-bar .ghost{height:34px}
+  .ex-cap{min-height:0;padding:2px 16px;display:flex;gap:10px;justify-content:center;align-items:baseline}
+  .ex-cap b{display:inline;font-size:15px}.ex-cap span{display:inline;font-size:13px}.ex-cap i{display:inline;margin:0}
+  .ex-az{padding-top:0;padding-bottom:calc(4px + env(safe-area-inset-bottom))}
+  .ex-az button{padding:5px 0}
+}
+@media (max-width:620px){
+  .mode button{grid-template-columns:1fr;gap:3px;padding:12px 8px 12px 0}
+  .mode button+button{padding-left:10px}
+  .mode button .nm{font-size:19px}
+  .mode button small{grid-column:1;font-size:9px;line-height:1.25}
+}
 </style>
 </head>
 <body>
@@ -350,6 +408,7 @@ textarea,.inp{width:100%;background:transparent;border:1px solid var(--ink);padd
   <nav class="mode" role="tablist" aria-label="Mode">
     <button role="tab" data-mode="wax" aria-selected="true"><span class="no">01</span><span class="nm">Vinyl</span><small>Ten from the crate</small></button>
     <button role="tab" data-mode="stream" aria-selected="false"><span class="no">02</span><span class="nm">Stream</span><small>2, 4 or 6 hours</small></button>
+    <button role="tab" data-mode="explore" aria-selected="false"><span class="no">03</span><span class="nm">Explore</span><small>Flip through the crate</small></button>
   </nav>
   <div class="statusbar" id="statusbar"></div>
 
@@ -446,6 +505,7 @@ textarea,.inp{width:100%;background:transparent;border:1px solid var(--ink);padd
           <h3>Tags</h3>
           <p class="hint">SIDE B tags every record with genre, original year, mood and occasion from your Tune lists. Re-run it after you change those lists.</p>
           <div class="btns"><button class="btn alt" id="retag-missing">Tag untagged</button><button class="btn alt" id="retag-all">Re-tag everything</button><button class="btn alt" id="covers-go">Fetch missing covers</button></div>
+          <p class="hint" id="cover-info" style="margin-top:10px"></p>
         </div>
         <div class="section">
           <h3>Backup</h3>
@@ -502,6 +562,17 @@ textarea,.inp{width:100%;background:transparent;border:1px solid var(--ink);padd
 </div>
 
 <!-- Edit record -->
+<div class="modal" id="ex-detail">
+  <div class="scrim" data-close></div>
+  <div class="box">
+    <div class="exd" id="exd-body"></div>
+    <div class="btns" style="margin-top:20px;justify-content:space-between;flex-wrap:wrap">
+      <span style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn alt" id="exd-sp" target="_blank" rel="noopener">Spotify</a><button class="btn alt" id="exd-spun">Mark spun</button><button class="btn alt" id="exd-edit">Edit</button></span>
+      <button class="btn" data-close>Close</button>
+    </div>
+  </div>
+</div>
+
 <div class="modal" id="edit">
   <div class="scrim" data-close></div>
   <div class="box">
@@ -521,6 +592,19 @@ textarea,.inp{width:100%;background:transparent;border:1px solid var(--ink);padd
       <span style="display:flex;gap:8px"><button class="btn alt" data-close>Cancel</button><button class="btn" id="e-save">Save</button></span>
     </div>
   </div>
+</div>
+
+<!-- Explore -->
+<div class="explore" id="explore" aria-hidden="true">
+  <div class="ex-bar">
+    <button class="ghost" id="ex-close" aria-label="Close explore"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <input class="search" id="ex-q" type="search" placeholder="Search collection" autocomplete="off" enterkeyhint="search">
+    <button class="ghost" id="ex-dice" aria-label="Random record"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><circle cx="8.5" cy="8.5" r="1.1" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.1" fill="currentColor"/><circle cx="12" cy="12" r="1.1" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.1" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.1" fill="currentColor"/></svg></button>
+    <button class="ghost" id="ex-view">Shelf</button>
+  </div>
+  <div class="ex-stage" id="ex-stage" data-view="crate"><div class="ex-world" id="ex-world"></div></div>
+  <div class="ex-cap" id="ex-cap"></div>
+  <div class="ex-az" id="ex-az"></div>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -633,7 +717,7 @@ function applyTheme(){
 function openSheet(id){const el=$('#'+id);el.classList.add('open');el.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}
 function closeSheet(el){el.classList.remove('open');el.setAttribute('aria-hidden','true');if(!$('.sheet.open')&&!$('.modal.open'))document.body.style.overflow=''}
 document.addEventListener('click',e=>{const c=e.target.closest('[data-close]');if(c){closeSheet(c.closest('.sheet,.modal'))}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){const m=$('.modal.open')||$('.sheet.open');if(m)closeSheet(m)}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const m=$('.modal.open')||$('.sheet.open');if(m)closeSheet(m);else if(typeof EX!=='undefined'&&EX.open)closeExplore()}});
 function wireTabs(root,onChange){
   $$('.tabs button',root).forEach(b=>b.addEventListener('click',()=>{
     $$('.tabs button',root).forEach(x=>x.setAttribute('aria-selected',x===b));
@@ -834,7 +918,7 @@ function setMode(m){
   $('#dock-label').textContent=m==='wax'?'Pull ten records':'Build the playlist';
   renderMatch(); renderResults();
 }
-$$('.mode button').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
+$$('.mode button').forEach(b=>b.addEventListener('click',()=>b.dataset.mode==='explore'?openExplore():setMode(b.dataset.mode)));
 function renderControls(){
   $$('#hours button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.h===S.prefs.hours));
   $('#discovery').value=S.prefs.discovery;
@@ -1260,11 +1344,38 @@ async function fetchCovers(list,{render}={}){
   }
   if(todo.length){saveData({silent:true});if(render&&S.wax)renderWax();if($('#crate').classList.contains('open'))renderCrate()}
 }
+/* Second pass for what Spotify could not match: Discogs (exact pressing), iTunes, Cover Art Archive */
+const loadable=(url,ms=8000)=>new Promise(res=>{const im=new Image();const t=setTimeout(()=>{im.src='';res(false)},ms);im.onload=()=>{clearTimeout(t);res(true)};im.onerror=()=>{clearTimeout(t);res(false)};im.src=url});
+async function findCover(r){
+  const t=await token(); if(!t) return false;
+  const qs=new URLSearchParams({artist:r.artist||'',title:r.title||'',rid:r.rid||''});
+  const res=await fetch('/api/cover?'+qs,{headers:{Authorization:'Bearer '+t}});
+  if(!res.ok) throw new Error('cover '+res.status);
+  const j=await res.json();
+  S.discogsOn=!!j.discogs;
+  for(const c of j.candidates||[]){ if(await loadable(c.url)){ r.cover=c.url; r.coverSrc=c.src; return true } }
+  return false;
+}
+const needsExtra=r=>!r.cover&&(!r.cover2||Date.now()-r.cover2>3*864e5);
+async function extraCovers(list){
+  const todo=(list||coll()).filter(needsExtra); if(!todo.length) return;
+  let n=0, got=0, fails=0;
+  for(const r of todo){
+    setStatus('covers',`Finding missing sleeves · ${++n}/${todo.length}`,true);
+    try{ if(await findCover(r)) got++; r.cover2=Date.now(); fails=0 }
+    catch(e){ if(++fails>=3) break }
+    if(n%5===0) saveData({silent:true});
+    await sleep(350);
+  }
+  saveData({silent:true}); renderCrate(); renderBackup();
+  if(got) toast(`Found ${got} more sleeve${got>1?'s':''}`);
+}
 async function backgroundCovers(){
   if(coverBusy||!S.tok)return; coverBusy=true;
   try{
     const todo=coll().filter(r=>!r.coverTried);
     for(let i=0;i<todo.length;i+=8){setStatus('covers',`Finding sleeves · ${Math.min(i+8,todo.length)}/${todo.length}`,true);await fetchCovers(todo.slice(i,i+8));await sleep(400)}
+    await extraCovers();
   }finally{coverBusy=false;setStatus('covers',null)}
 }
 
@@ -1352,8 +1463,8 @@ function renderCrate(){
   if(sort==='artist') list.sort((a,b)=>norm(a.artist).localeCompare(norm(b.artist))||norm(a.title).localeCompare(norm(b.title)));
   if(sort==='added') list.sort((a,b)=>(b.added||'').localeCompare(a.added||''));
   if(sort==='year') list.sort((a,b)=>(eraOf(a)||9999)-(eraOf(b)||9999));
-  const untagged=coll().filter(r=>!r.tagged).length;
-  $('#crate-meta').textContent=`${list.length} of ${coll().length} records${untagged?` · ${untagged} waiting to be tagged`:''}`;
+  const untagged=coll().filter(r=>!r.tagged).length, nocov=coll().filter(r=>!r.cover).length;
+  $('#crate-meta').textContent=`${list.length} of ${coll().length} records${untagged?` · ${untagged} waiting to be tagged`:''}${nocov?` · ${nocov} without a sleeve`:''}`;
   $('#crate-list').innerHTML=list.map(r=>{const h=hue(r.artist+r.title);
     const tags=[...(r.genres||[]),...(r.moods||[]).slice(0,2)];
     return `<div class="cr" data-id="${esc(r.id)}">
@@ -1393,7 +1504,7 @@ $('#e-save').addEventListener('click',()=>{
   r.label=$('#e-label').value.trim(); r.format=$('#e-format').value.trim(); r.notes=$('#e-notes').value.trim();
   for(const g of TAG_KEYS) r[g]=$$(`#e-tags [data-eg="${g}"][aria-pressed="true"]`).map(c=>c.dataset.v);
   r.tagged=true; if(keyOf(r)!==oldKey){r.coverTried=false;r.cover='';r.spId=''}
-  saveData(); closeSheet($('#edit')); renderCrate(); if(S.wax)renderWax(); toast('Saved');
+  saveData(); closeSheet($('#edit')); renderCrate(); if(S.wax)renderWax(); if(EX.open){EX.lastId=EX.list[Math.round(EX.pos)]?.id;exBuild()} toast('Saved');
   if(!r.coverTried) fetchCovers([r]);
 });
 $('#e-delete').addEventListener('click',()=>{const r=coll().find(x=>x.id===editing);if(r&&confirm(`Remove "${r.title}"?`)){closeSheet($('#edit'));removeRecord(r.id)}});
@@ -1479,12 +1590,20 @@ const drop=$('#drop');
 ['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('over')}));
 drop.addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(f)readUpload(f)});
 
+function coverInfo(){
+  const miss=coll().filter(r=>!r.cover).length, via={};
+  coll().forEach(r=>{if(r.cover&&r.coverSrc)via[r.coverSrc]=(via[r.coverSrc]||0)+1});
+  const names={discogs:'Discogs',itunes:'iTunes',caa:'Cover Art Archive'};
+  const extra=Object.keys(via).map(k=>`${via[k]} from ${names[k]}`).join(', ');
+  return `${miss?miss+' record'+(miss>1?'s have':' has')+' no sleeve yet.':'Every record has a sleeve.'}${extra?' Second pass found '+extra+'.':''}${S.discogsOn===false?' Discogs is not connected, so only iTunes and the Cover Art Archive are tried.':''}`;
+}
 function renderBackup(){
+  const ci=$('#cover-info'); if(ci) ci.textContent=coverInfo();
   $('#sync-info').textContent=S.sync==='on'?'Your crate, tags, lists and history are saved to your SIDE B site and shared across every device you sign in on.':S.tok?'Could not reach the sync store, so changes are saved in this browser for now. They sync once it is reachable.':'Connect Spotify to sync across devices. Until then everything is saved in this browser.';
 }
 $('#retag-missing').addEventListener('click',()=>{const l=coll().filter(r=>!r.tagged);if(!l.length)return toast('Everything is tagged');if(!S.tok)return toast('Connect Spotify first');tagRecords(l);toast(`Tagging ${l.length} records`)});
 $('#retag-all').addEventListener('click',()=>{if(!S.tok)return toast('Connect Spotify first');if(!confirm('Re-tag the whole crate? Manual tag edits will be replaced.'))return;tagRecords(coll().slice());toast('Re-tagging the crate')});
-$('#covers-go').addEventListener('click',()=>{if(!S.tok)return toast('Connect Spotify first');coll().forEach(r=>{if(!r.cover)r.coverTried=false});backgroundCovers()});
+$('#covers-go').addEventListener('click',()=>{if(!S.tok)return toast('Connect Spotify first');coll().forEach(r=>{if(!r.cover){r.coverTried=false;r.cover2=0}});backgroundCovers()});
 $('#export-json').addEventListener('click',()=>{const b=new Blob([JSON.stringify(S.data,null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`side-b-backup-${new Date().toISOString().slice(0,10)}.json`;a.click()});
 $('#import-json').addEventListener('change',async e=>{
   const f=e.target.files[0]; e.target.value=''; if(!f)return;
@@ -1587,6 +1706,193 @@ $('#btn-spotify').addEventListener('click',()=>{if(S.tok){openTune();selectTab($
 /* ------------------------------------------------------------------ */
 /* Boot                                                                */
 /* ------------------------------------------------------------------ */
+/* ------------------------------------------------------------------ */
+/* Explore: crate flip (portrait) and spine shelf (landscape)          */
+/* ------------------------------------------------------------------ */
+const EX={open:false,view:'crate',manual:false,list:[],L:[],first:{},pos:0,target:0,drag:null,nodes:new Map(),raf:0,last:0,q:'',
+  W:0,H:0,S:0,CH:0,SW:0,lastId:null,az:'',cols:LS.get('cols',{}),sampling:new Set(),colTimer:0};
+const exLetter=r=>{const c=norm(r.artist||r.title).charAt(0).toUpperCase();return /[A-Z]/.test(c)?c:'#'};
+const exLandscape=()=>{try{if(screen.orientation&&screen.orientation.type)return screen.orientation.type.startsWith('landscape')}catch(e){}
+  return typeof window.orientation==='number'?Math.abs(window.orientation)===90:innerWidth>innerHeight};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+function exBuild(){
+  const q=norm(EX.q);
+  let l=coll().slice();
+  if(q) l=l.filter(r=>norm([r.artist,r.title,r.label,...(r.genres||[]),...(r.moods||[]),...(r.occasions||[])].join(' ')).includes(q));
+  l.sort((a,b)=>norm(a.artist).localeCompare(norm(b.artist))||(eraOf(a)||0)-(eraOf(b)||0)||norm(a.title).localeCompare(norm(b.title)));
+  EX.list=l; EX.L=l.map(exLetter); EX.first={}; EX.L.forEach((L,i)=>{if(!(L in EX.first))EX.first[L]=i});
+  let i=EX.lastId?l.findIndex(r=>r.id===EX.lastId):-1; if(i<0)i=0;
+  EX.pos=EX.target=i; EX.az='';
+  $('#ex-az').innerHTML=Object.keys(EX.first).map(L=>`<button data-l="${L}">${L}</button>`).join('');
+  exSize();
+}
+function exSize(){
+  const st=$('#ex-stage'), w=$('#ex-world');
+  EX.W=st.clientWidth; EX.H=st.clientHeight;
+  const land=EX.W>EX.H;
+  EX.S=Math.round(Math.min(EX.W*.72,EX.H*.58,380));
+  EX.CH=Math.round(Math.min(EX.H*(land?.74:.6),EX.W*(land?.46:.62),380));
+  EX.SW=Math.max(26,Math.round(EX.CH*.12));
+  st.dataset.view=EX.view;
+  w.style.setProperty('--s',EX.S+'px'); w.style.setProperty('--ch',EX.CH+'px'); w.style.setProperty('--sw',EX.SW+'px');
+  w.style.setProperty('--fs',(EX.view==='crate'?EX.S:EX.CH)*.062+'px');
+  $('#ex-view').textContent=EX.view==='crate'?'Shelf':'Crate';
+  EX.nodes.forEach(n=>n.remove()); EX.nodes.clear();
+  exKick();
+}
+function exSample(r){
+  EX.sampling.add(r.id);
+  const im=new Image(); im.crossOrigin='anonymous';
+  im.onload=()=>{try{
+    const c=document.createElement('canvas'); c.width=c.height=8;
+    const g=c.getContext('2d'); g.drawImage(im,0,0,8,8);
+    const d=g.getImageData(0,0,8,8).data; let R=0,G=0,B=0,n=0;
+    for(let k=0;k<d.length;k+=4){R+=d[k];G+=d[k+1];B+=d[k+2];n++}
+    R/=n;G/=n;B/=n;
+    const lum=(.299*R+.587*G+.114*B)/255;
+    EX.cols[r.id]={bg:`rgb(${R|0},${G|0},${B|0})`,fg:lum>.58?'#0c0c0c':'#f4f4f0'};
+    clearTimeout(EX.colTimer); EX.colTimer=setTimeout(()=>LS.set('cols',EX.cols),900);
+    EX.nodes.forEach(nd=>{const rec=EX.list[+nd.dataset.i]; if(rec&&rec.id===r.id){const sp=nd.querySelector('.sp'); if(sp){sp.style.background=EX.cols[r.id].bg;sp.style.color=EX.cols[r.id].fg}}});
+  }catch(e){}};
+  im.src=r.cover;
+}
+function exColour(r){
+  const c=EX.cols[r.id]; if(c) return c;
+  if(r.cover&&!EX.sampling.has(r.id)) exSample(r);
+  return {bg:`hsl(${hue(r.artist+r.title)} 36% 34%)`,fg:'#f4f4f0'};
+}
+function exNode(i){
+  const r=EX.list[i], el=document.createElement('div'); el.dataset.i=i;
+  const art=r.cover?`<img src="${esc(r.cover)}" alt="" draggable="false">`:`<div class="ph-txt" style="--h:${hue(r.artist+r.title)}"><b>${esc(r.artist)}</b><span>${esc(r.title)}</span></div>`;
+  if(EX.view==='crate'){ el.className='ex-item'; el.innerHTML=`<div class="face">${art}</div>`; }
+  else{
+    el.className='sh'; const c=exColour(r);
+    el.innerHTML=`<div class="sp" style="background:${c.bg};color:${c.fg}"><b>${esc(r.artist)}</b><i>•</i><span>${esc(r.title)}</span></div><div class="cv">${art}</div>${i===EX.first[EX.L[i]]?`<em class="lt">${EX.L[i]}</em>`:''}`;
+  }
+  $('#ex-world').appendChild(el); EX.nodes.set(i,el); return el;
+}
+const exTheta=d=>8+82*Math.pow(Math.max(0,1-Math.abs(d)/1.3),2);
+function exRender(){
+  const n=EX.list, N=n.length, pos=EX.pos, world=$('#ex-world');
+  if(!N){ if(!world.querySelector('.ex-empty')){EX.nodes.clear();world.innerHTML='<div class="ex-empty">Nothing matches</div>'} $('#ex-cap').innerHTML=''; return }
+  const e=world.querySelector('.ex-empty'); if(e) e.remove();
+  const a=Math.floor(pos), keep=new Set();
+  if(EX.view==='crate'){
+    for(let i=Math.max(0,a-4);i<=Math.min(N-1,a+10);i++){
+      const d=i-pos, el=EX.nodes.get(i)||exNode(i); keep.add(i);
+      let t,o=1,z;
+      if(d>=0){ const k=Math.min(d,10); t=`translate3d(0,${(-k*12).toFixed(1)}px,${(-k*26).toFixed(1)}px)`; o=d>9?clamp(10-d,0,1):1; z=1000-Math.round(d*10) }
+      else{ const f=Math.min(-d,1), x=Math.max(-d-1,0); t=`translate3d(0,${(x*9).toFixed(1)}px,${(x*6).toFixed(1)}px) rotateX(${(-86*f).toFixed(2)}deg)`; o=clamp(4-(-d),0,1); z=2000+Math.round(-d*10) }
+      el.style.transform=t; el.style.opacity=o; el.style.zIndex=z;
+    }
+  }else{
+    const W=EX.W, w=k=>EX.SW+EX.CH*Math.sin(exTheta(k-pos)*Math.PI/180);
+    const lo=Math.max(0,a-18), hi=Math.min(N-1,a+18), xs=new Map();
+    const X0=(W-(EX.SW+EX.CH))/2, f=pos-a;
+    const ca=clamp(a,0,N-1); xs.set(ca,X0-f*w(ca));
+    for(let k=ca+1;k<=hi;k++) xs.set(k,xs.get(k-1)+w(k-1));
+    for(let k=ca-1;k>=lo;k--) xs.set(k,xs.get(k+1)-w(k));
+    for(let k=lo;k<=hi;k++){
+      const x=xs.get(k); if(x+w(k)<-40||x>W+40) continue;
+      const d=k-pos, el=EX.nodes.get(k)||exNode(k); keep.add(k);
+      el.style.transform=`translate3d(${x.toFixed(1)}px,0,${(70*Math.max(0,1-Math.abs(d))).toFixed(1)}px)`;
+      el.firstChild.nextSibling.style.transform=`rotateY(${(90-exTheta(d)).toFixed(2)}deg)`;
+      el.style.zIndex=1000-Math.round(Math.abs(d)*10);
+    }
+  }
+  EX.nodes.forEach((nd,i)=>{if(!keep.has(i)){nd.remove();EX.nodes.delete(i)}});
+  const ci=clamp(Math.round(pos),0,N-1), r=n[ci], cap=$('#ex-cap');
+  if(cap.dataset.i!==String(ci)+':'+N){ cap.dataset.i=ci+':'+N; cap.innerHTML=`<b>${esc(r.artist)}</b><span>${esc(r.title)}</span><i>${ci+1} / ${N}</i>`;
+    const L=EX.L[ci]; if(L!==EX.az){EX.az=L;$$('#ex-az button').forEach(b=>b.classList.toggle('on',b.dataset.l===L))} }
+}
+function exKick(){ if(!EX.raf){EX.last=performance.now();EX.raf=requestAnimationFrame(exTick)} }
+function exTick(t){
+  EX.raf=0; const dt=Math.min(.05,(t-EX.last)/1000); EX.last=t;
+  let moving=!!EX.drag;
+  if(!EX.drag){ const diff=EX.target-EX.pos; if(Math.abs(diff)>.0008){EX.pos+=diff*(1-Math.exp(-dt*(Math.abs(diff)>3?14:9)));moving=true}else EX.pos=EX.target }
+  exRender();
+  if(moving) EX.raf=requestAnimationFrame(exTick);
+}
+const exPPU=()=>EX.view==='crate'?95:62;
+function exGo(i){EX.target=clamp(i,0,Math.max(EX.list.length-1,0));exKick()}
+(function wireExplore(){
+  const st=$('#ex-stage');
+  st.addEventListener('pointerdown',e=>{
+    if(!EX.open||!EX.list.length)return;
+    try{st.setPointerCapture(e.pointerId)}catch(_){}
+    EX.drag={x:e.clientX,y:e.clientY,pos:EX.pos,moved:false,el:e.target,s:[{t:e.timeStamp,p:EX.pos}]};
+  });
+  st.addEventListener('pointermove',e=>{
+    const D=EX.drag; if(!D)return;
+    const dx=e.clientX-D.x, dy=e.clientY-D.y;
+    if(!D.moved&&Math.hypot(dx,dy)>8) D.moved=true;
+    if(!D.moved)return;
+    const delta=EX.view==='shelf'?-dx/exPPU():dy/exPPU();
+    EX.pos=EX.target=clamp(D.pos+delta,-.4,EX.list.length-.6);
+    D.s.push({t:e.timeStamp,p:EX.pos}); while(D.s.length>2&&e.timeStamp-D.s[0].t>120)D.s.shift();
+    exKick();
+  });
+  const end=(e,cancel)=>{
+    const D=EX.drag; if(!D)return; EX.drag=null;
+    if(!D.moved){ if(!cancel){const nd=D.el&&D.el.closest&&D.el.closest('[data-i]'); if(nd){const i=+nd.dataset.i; if(i===Math.round(EX.pos))exDetail(EX.list[i]); else exGo(i)}} exKick(); return }
+    const a=D.s[0], b=D.s[D.s.length-1], dt=Math.max(.016,(b.t-a.t)/1000), v=(b.p-a.p)/dt;
+    exGo(Math.round(EX.pos+clamp(v,-14,14)*.22));
+  };
+  st.addEventListener('pointerup',e=>end(e,false));
+  st.addEventListener('pointercancel',e=>end(e,true));
+  let snap=0;
+  st.addEventListener('wheel',e=>{
+    if(!EX.open)return; e.preventDefault();
+    const d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY;
+    EX.pos=EX.target=clamp(EX.pos+d/(exPPU()*1.6),-.4,EX.list.length-.6); exKick();
+    clearTimeout(snap); snap=setTimeout(()=>exGo(Math.round(EX.pos)),140);
+  },{passive:false});
+  document.addEventListener('keydown',e=>{
+    if(!EX.open||$('.modal.open')||e.target.tagName==='INPUT')return;
+    if(['ArrowRight','ArrowDown'].includes(e.key)){e.preventDefault();exGo(Math.round(EX.target)+1)}
+    if(['ArrowLeft','ArrowUp'].includes(e.key)){e.preventDefault();exGo(Math.round(EX.target)-1)}
+    if(e.key==='Enter'&&EX.list[Math.round(EX.pos)])exDetail(EX.list[Math.round(EX.pos)]);
+  });
+  $('#ex-az').addEventListener('click',e=>{const b=e.target.closest('button');if(b)exGo(EX.first[b.dataset.l])});
+  $('#ex-dice').addEventListener('click',()=>{if(EX.list.length>1){let i;do{i=Math.floor(Math.random()*EX.list.length)}while(i===Math.round(EX.pos));exGo(i)}});
+  $('#ex-view').addEventListener('click',()=>{EX.view=EX.view==='crate'?'shelf':'crate';EX.manual=true;exSize()});
+  $('#ex-close').addEventListener('click',closeExplore);
+  let qt=0;
+  $('#ex-q').addEventListener('input',e=>{clearTimeout(qt);qt=setTimeout(()=>{EX.q=e.target.value;EX.lastId=null;exBuild()},180)});
+  $('#ex-q').addEventListener('keydown',e=>{if(e.key==='Enter')e.target.blur()});
+  const relayout=()=>{ if(!EX.open)return; if(!EX.manual){const v=exLandscape()?'shelf':'crate'; EX.view=v} setTimeout(exSize,60) };
+  addEventListener('resize',relayout); addEventListener('orientationchange',relayout);
+})();
+function openExplore(){
+  if(!coll().length)return toast('The crate is empty, add some records first');
+  EX.open=true; EX.q=''; $('#ex-q').value='';
+  if(!EX.manual) EX.view=exLandscape()?'shelf':'crate';
+  const ex=$('#explore'); ex.classList.add('open'); ex.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden';
+  requestAnimationFrame(()=>exBuild());
+}
+function closeExplore(){
+  EX.open=false; EX.lastId=EX.list[Math.round(EX.pos)]?.id||null;
+  const ex=$('#explore'); ex.classList.remove('open'); ex.setAttribute('aria-hidden','true');
+  EX.nodes.forEach(n=>n.remove()); EX.nodes.clear();
+  if(!$('.sheet.open')&&!$('.modal.open')) document.body.style.overflow='';
+}
+let exdId=null;
+function exDetail(r){
+  if(!r)return; exdId=r.id;
+  const art=r.cover?`<img src="${esc(r.cover)}" alt="">`:`<div class="ph-txt" style="--h:${hue(r.artist+r.title)}"><b>${esc(r.artist)}</b><span>${esc(r.title)}</span></div>`;
+  const tags=[...(r.genres||[]),...(r.moods||[]),...(r.occasions||[])];
+  $('#exd-body').innerHTML=`<div class="art">${art}</div><div><h3>${esc(r.title)}</h3><div class="by">${esc(r.artist)}</div>
+    <div class="meta">${[eraOf(r),r.label,r.format].filter(Boolean).map(esc).join(' · ')}</div>
+    <div class="tg">${tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div></div>`;
+  $('#exd-sp').href=r.spId?`https://open.spotify.com/album/${r.spId}`:`https://open.spotify.com/search/${encodeURIComponent(r.artist+' '+r.title)}`;
+  const spun=S.data.history.some(h=>h.kind==='spun'&&h.id===r.id&&Date.now()-h.at<864e5);
+  $('#exd-spun').textContent=spun?'Spun today':'Mark spun'; $('#exd-spun').disabled=spun;
+  $('#ex-detail').classList.add('open');
+}
+$('#exd-spun').addEventListener('click',()=>{if(exdId){logHistory([exdId],'spun');$('#exd-spun').textContent='Spun today';$('#exd-spun').disabled=true;toast('Marked as spun')}});
+$('#exd-edit').addEventListener('click',()=>{const r=coll().find(x=>x.id===exdId);if(r){closeSheet($('#ex-detail'));openEdit(r)}});
+
 function renderAll(){
   $('#crate-count').textContent=coll().length;
   renderFilters(); renderControls(); renderSpotifyBtn(); renderStatus(); setMode(S.prefs.mode);
