@@ -342,7 +342,8 @@ textarea,.inp{width:100%;background:transparent;border:1px solid var(--ink);padd
 .ex-stage{position:relative;flex:1;min-height:0;perspective:950px;-webkit-perspective:950px;overflow:hidden;touch-action:none;cursor:grab}
 .ex-stage:active{cursor:grabbing}
 .ex-stage[data-view="crate"]{perspective-origin:50% -25%}
-.ex-stage[data-view="shelf"]{perspective:1000px;-webkit-perspective:1000px}
+.ex-stage[data-view="shelf"]{perspective:none;-webkit-perspective:none}
+.ex-stage[data-view="shelf"] .ex-world{transform-style:flat;-webkit-transform-style:flat}
 a.btn{text-decoration:none;display:inline-flex;align-items:center}
 .ex-world{position:absolute;inset:0;transform-style:preserve-3d;-webkit-transform-style:preserve-3d}
 .ex-item{position:absolute;left:50%;top:63%;width:var(--s);height:var(--s);margin:calc(var(--s) * -.66) 0 0 calc(var(--s) * -.5);transform-origin:50% 100%}
@@ -357,7 +358,6 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center}
 .sh.sp i{font-style:normal;opacity:.55;flex:none}
 .sh.sp span{flex:0 1 auto;min-height:0;overflow:hidden;text-overflow:ellipsis}
 .sh.cv{width:var(--ch);transform-origin:0 50%;background:var(--card);overflow:hidden}
-.sh.cv.rt{transform-origin:100% 50%}
 .ex-item .face{box-shadow:0 0 0 1px rgba(0,0,0,.14)}
 .ex-item.fr .face{box-shadow:0 0 0 1px rgba(0,0,0,.14),0 22px 38px -16px rgba(0,0,0,.5)}
 .ex-item .face::before{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.22),rgba(255,255,255,0) 38%,rgba(255,255,255,0) 64%,rgba(255,255,255,.09))}
@@ -1810,11 +1810,13 @@ function exRender(){
     for(let k=lo;k<=hi;k++){
       const d=k-pos, ad=Math.abs(d), x=W/2+d*P; if(x<-EX.CH*.4||x>W+EX.CH*.4) continue;
       const el=EX.nodes.get(k)||exNode(k); keep.add(k);
-      const sw=exSW(k), sm=Math.min(1,ad/1.1), beta=90-18*sm*sm*(3-2*sm), right=d>0, cv=el._cv;
-      const z=(70*Math.max(0,1-ad)-ad*36).toFixed(1), zi=1000-Math.round(ad*10);
-      el.style.transform=`translate3d(${(x-sw/2).toFixed(1)}px,0,${z}px)`; el.style.zIndex=zi;
-      if(el._rt!==right){el._rt=right;cv.classList.toggle('rt',right)}
-      cv.style.transform=`translate3d(${(right?x-sw/2-EX.CH:x+sw/2).toFixed(1)}px,0,${z}px) rotateY(${(right?-beta:beta).toFixed(2)}deg)`; cv.style.zIndex=zi;
+      const sw=exSW(k), sm=Math.min(1,ad/1.1), beta=90-18*sm*sm*(3-2*sm), right=d>0, cv=el._cv, CH=EX.CH, c=W/2, PP=1000;
+      const z=(70*Math.max(0,1-ad)-ad*36).toFixed(1), zi=1000-Math.round(ad*10), org=c.toFixed(0)+'px 50%';
+      if(el._o!==org){el._o=org;el.style.transformOrigin=org;cv.style.transformOrigin=org}
+      /* perspective lives in each transform, so Safari cannot drop it */
+      el.style.transform=`perspective(${PP}px) translate3d(${(x-sw/2).toFixed(1)}px,0,${z}px)`; el.style.zIndex=zi;
+      const hx=right?x-sw/2:x+sw/2, hl=right?CH:0;
+      cv.style.transform=`perspective(${PP}px) translate3d(${(hx-c).toFixed(1)}px,0,${z}px) rotateY(${(right?-beta:beta).toFixed(2)}deg) translate3d(${(c-hl).toFixed(1)}px,0,0)`; cv.style.zIndex=zi;
       const dks=(Math.min(ad,8)*.03+(right?.07:0)).toFixed(2); if(el._dkv!==dks){el._dkv=dks;el._dk.style.opacity=dks}
       const op=ad>9?clamp(10.5-ad,0,1):1, ops=op<1?String(op):''; el.style.opacity=ops; cv.style.opacity=ops;
     }
