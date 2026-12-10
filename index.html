@@ -1794,8 +1794,8 @@ function exTick1(){
   const now=performance.now(); if(now-_hapT<45) return; _hapT=now;
   try{ if(navigator.vibrate&&navigator.vibrate(6)) return }catch(e){}
   try{
-    if(!_hapEl){ const l=document.createElement('label'); l.setAttribute('aria-hidden','true'); l.style.cssText='position:fixed;left:-99px;top:-99px;opacity:0;pointer-events:none';
-      const i=document.createElement('input'); i.type='checkbox'; i.setAttribute('switch',''); l.appendChild(i); document.body.appendChild(l); _hapEl=l }
+    if(!_hapEl){ const l=document.createElement('label'); l.setAttribute('aria-hidden','true'); l.style.display='none';
+      const i=document.createElement('input'); i.type='checkbox'; i.setAttribute('switch',''); i.tabIndex=-1; l.appendChild(i); document.body.appendChild(l); _hapEl=l }
     _hapEl.click();
   }catch(e){}
 }
