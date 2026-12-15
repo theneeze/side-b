@@ -65,6 +65,7 @@ export async function POST(req) {
           const reader = upstream.getReader();
           const dec = new TextDecoder();
           let buf = '', text = '', stop = '', err = '';
+          const usage = { in: 0, out: 0, cr: 0, cw: 0 };
           for (;;) {
             const { done, value } = await reader.read();
             if (done) break;
@@ -75,11 +76,18 @@ export async function POST(req) {
               if (!line.startsWith('data:')) continue;
               let ev; try { ev = JSON.parse(line.slice(5)); } catch { continue; }
               if (ev.type === 'content_block_delta' && ev.delta?.type === 'text_delta') text += ev.delta.text;
-              else if (ev.type === 'message_delta' && ev.delta?.stop_reason) stop = ev.delta.stop_reason;
+              else if (ev.type === 'message_start' && ev.message?.usage) {
+                const u = ev.message.usage;
+                usage.in = u.input_tokens || 0; usage.cr = u.cache_read_input_tokens || 0; usage.cw = u.cache_creation_input_tokens || 0; usage.out = u.output_tokens || 0;
+              }
+              else if (ev.type === 'message_delta') {
+                if (ev.delta?.stop_reason) stop = ev.delta.stop_reason;
+                if (ev.usage?.output_tokens != null) usage.out = ev.usage.output_tokens;
+              }
               else if (ev.type === 'error') err = ev.error?.message || 'Claude stream error';
             }
           }
-          result = err ? { error: err } : { text, stop };
+          result = err ? { error: err } : { text, stop, usage, model: payload.model };
         } catch (e) {
           result = { error: 'Selector connection to Claude failed: ' + (e?.message || e) };
         } finally {

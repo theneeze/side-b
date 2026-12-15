@@ -516,6 +516,12 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center}
           <p class="hint" id="cover-info" style="margin-top:10px"></p>
         </div>
         <div class="section">
+          <h3>Claude usage</h3>
+          <p class="hint" id="usage-info" style="white-space:pre-line"></p>
+          <p class="hint">Estimated at Sonnet 5.5 list prices (US dollars). Your Anthropic Console shows the exact bill.</p>
+          <div class="btns"><button class="btn alt" id="usage-reset">Reset log</button></div>
+        </div>
+        <div class="section">
           <h3>Backup</h3>
           <div class="btns"><button class="btn alt" id="export-json">Download backup</button><label class="btn alt" style="cursor:pointer">Restore backup<input type="file" id="import-json" accept=".json,application/json" class="sr"></label></div>
         </div>
@@ -834,6 +840,7 @@ async function claude({system,prompt,maxTokens=4000,onText}){
     let j; try{ j=await r.json() }catch(e){ throw new Error(`${e.message} [reading reply, request ${kb} KB]`) }
     if(j.error) throw new Error(typeof j.error==='string'?j.error:(j.error.message||'Selector error'));
     claude.last={stop:j.stop||'',blocks:[],events:1};
+    if(j.usage) logUsage(j.usage,j.model);
     const text=String(j.text||''); if(onText&&text)onText(text+'\n'); return text;
   }
   if(!ct.includes('event-stream')){const t=await r.text();throw new Error('Unexpected reply from the selector: '+t.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().slice(0,160))}
@@ -856,6 +863,23 @@ async function claude({system,prompt,maxTokens=4000,onText}){
   }
   return out;
 }
+/* Claude usage log: tokens and estimated cost per call, kept on this device */
+const PRICE={in:2,out:10,cr:.1,cw:2.5};   // USD per million tokens (Sonnet 5.5 list price)
+const usageCost=u=>((u.in||0)*PRICE.in+(u.out||0)*PRICE.out+(u.cr||0)*PRICE.cr+(u.cw||0)*PRICE.cw)/1e6;
+function logUsage(u,model){
+  const log=LS.get('usage',[]); log.push({at:Date.now(),in:u.in||0,out:u.out||0,cr:u.cr||0,cw:u.cw||0,m:model||''});
+  LS.set('usage',log.slice(-1500)); claude.lastUsage=u; try{renderUsage()}catch(e){}
+}
+function usageText(){
+  const log=LS.get('usage',[]); if(!log.length) return 'No Claude calls logged on this device yet.';
+  const sum=a=>a.reduce((t,u)=>({in:t.in+u.in,out:t.out+u.out,c:t.c+usageCost(u),n:t.n+1}),{in:0,out:0,c:0,n:0});
+  const day=new Date();day.setHours(0,0,0,0);
+  const td=sum(log.filter(u=>u.at>=day.getTime())), mo=sum(log.filter(u=>u.at>=Date.now()-30*864e5)), all=sum(log);
+  const f=x=>x.n?`${x.n} call${x.n>1?'s':''}, ${((x.in+x.out)/1000).toFixed(1)}k tokens, about $${x.c.toFixed(2)}`:'nothing';
+  const l=log[log.length-1];
+  return `Today: ${f(td)}.\nLast 30 days: ${f(mo)}.\nAll logged: ${f(all)}.\nLast call: ${l.in+l.cr+l.cw} in, ${l.out} out, about $${usageCost(l).toFixed(3)}.`;
+}
+function renderUsage(){const el=$('#usage-info'); if(el) el.textContent=usageText()}
 function extractJSON(s){const a=s.indexOf('{'),b=s.lastIndexOf('}');if(a<0||b<a)throw new Error('Could not read the selection');return JSON.parse(s.slice(a,b+1))}
 const VOICE = 'Write in British English. Be specific and knowing, like a good record-shop selector. No clichés, no hype words, no em dashes.';
 
@@ -1606,9 +1630,11 @@ function coverInfo(){
   return `${miss?miss+' record'+(miss>1?'s have':' has')+' no sleeve yet.':'Every record has a sleeve.'}${extra?' Second pass found '+extra+'.':''}${S.discogsOn===false?' Discogs is not connected, so only iTunes and the Cover Art Archive are tried.':''}`;
 }
 function renderBackup(){
+  renderUsage();
   const ci=$('#cover-info'); if(ci) ci.textContent=coverInfo();
   $('#sync-info').textContent=S.sync==='on'?'Your crate, tags, lists and history are saved to your SIDE B site and shared across every device you sign in on.':S.tok?'Could not reach the sync store, so changes are saved in this browser for now. They sync once it is reachable.':'Connect Spotify to sync across devices. Until then everything is saved in this browser.';
 }
+$('#usage-reset').addEventListener('click',()=>{if(!confirm('Clear the usage log on this device?'))return;LS.set('usage',[]);renderUsage()});
 $('#retag-missing').addEventListener('click',()=>{const l=coll().filter(r=>!r.tagged);if(!l.length)return toast('Everything is tagged');if(!S.tok)return toast('Connect Spotify first');tagRecords(l);toast(`Tagging ${l.length} records`)});
 $('#retag-all').addEventListener('click',()=>{if(!S.tok)return toast('Connect Spotify first');if(!confirm('Re-tag the whole crate? Manual tag edits will be replaced.'))return;tagRecords(coll().slice());toast('Re-tagging the crate')});
 $('#covers-go').addEventListener('click',()=>{if(!S.tok)return toast('Connect Spotify first');coll().forEach(r=>{if(!r.cover){r.coverTried=false;r.cover2=0}});backgroundCovers()});
