@@ -2,7 +2,7 @@
 <html lang="en-GB">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>SIDE B</title>
 <meta name="description" content="Ten records from the crate, or a long Spotify playlist, picked by genre, era, mood and occasion.">
 <meta name="theme-color" content="#f4f4f0">
@@ -48,6 +48,7 @@
 html{-webkit-text-size-adjust:100%}
 body{background:var(--bg);color:var(--text);font-family:'Inter Tight',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;font-size:14px;line-height:1.45;min-height:100vh;overflow-x:hidden;font-feature-settings:'tnum' 1,'ss01' 1;-webkit-font-smoothing:antialiased}
 button,input,select,textarea{font:inherit;color:inherit}
+@media (pointer:coarse){input:not([type=range]):not([type=checkbox]):not([type=radio]),select,textarea{font-size:16px!important}}
 button{cursor:pointer;background:none;border:0;border-radius:0}
 a{color:inherit}
 ::selection{background:var(--accent);color:var(--accent-ink)}
@@ -195,6 +196,7 @@ input[type=range]{width:100%;accent-color:var(--accent);margin-top:10px}
 @keyframes fade{from{opacity:0}}
 .sheet .body{position:absolute;top:0;right:0;bottom:0;width:min(720px,100%);background:var(--bg);border-left:3px solid var(--ink);display:flex;flex-direction:column;animation:slide .22s cubic-bezier(.2,.8,.2,1);box-shadow:var(--shadow)}
 @keyframes slide{from{transform:translateX(30px);opacity:0}}
+@media (max-width:720px){.sheet .body{border-left:0;box-shadow:none}}
 .sheet header{display:flex;justify-content:space-between;align-items:end;padding:calc(22px + env(safe-area-inset-top)) 24px 12px;border-bottom:3px solid var(--ink);gap:16px}
 .sheet header h2{font-size:64px;font-weight:900;letter-spacing:-.055em;line-height:.8;text-transform:uppercase;margin-top:8px}
 .sheet header h2 span{color:var(--accent)}
@@ -339,6 +341,10 @@ textarea,.inp{width:100%;background:transparent;border:1px solid var(--ink);padd
 .ex-bar .search{flex:1;min-width:0;height:40px;padding:0 10px;font-size:16px}
 .ex-bar .ghost{height:40px;padding:0 11px;flex:none}
 .ex-bar svg{width:16px;height:16px}
+.explore[data-view="shelf"] .ex-bar{position:absolute;top:0;left:0;right:0;z-index:5;border-bottom:0;background:none;pointer-events:none}
+.explore[data-view="shelf"] .ex-bar>*{pointer-events:auto;background:var(--bg)}
+.explore[data-view="shelf"] #ex-q{display:none}
+.explore[data-view="shelf"] #ex-dice{margin-left:auto}
 .ex-stage{position:relative;flex:1;min-height:0;perspective:950px;-webkit-perspective:950px;overflow:hidden;touch-action:none;cursor:grab}
 .ex-stage:active{cursor:grabbing}
 .ex-stage[data-view="crate"]{perspective-origin:50% -25%}
@@ -1766,6 +1772,8 @@ function exBuild(){
 }
 function exSize(){
   const st=$('#ex-stage'), w=$('#ex-world');
+  $('#explore').dataset.view=EX.view;
+  if(EX.view==='shelf'&&EX.q){EX.q='';$('#ex-q').value='';$('#ex-q').blur();setTimeout(exBuild,0)}
   EX.W=st.clientWidth; EX.H=st.clientHeight;
   const land=EX.W>EX.H;
   EX.S=Math.round(Math.min(EX.W*.7,EX.H*.54,360));
