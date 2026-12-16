@@ -2,7 +2,7 @@
 <html lang="en-GB">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, shrink-to-fit=no, viewport-fit=cover">
 <title>SIDE B</title>
 <meta name="description" content="Ten records from the crate, or a long Spotify playlist, picked by genre, era, mood and occasion.">
 <meta name="theme-color" content="#f4f4f0">
@@ -47,6 +47,7 @@
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
 body{background:var(--bg);color:var(--text);font-family:'Inter Tight',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;font-size:14px;line-height:1.45;min-height:100vh;overflow-x:hidden;font-feature-settings:'tnum' 1,'ss01' 1;-webkit-font-smoothing:antialiased}
+html,body{overflow-x:clip;max-width:100%}
 button,input,select,textarea{font:inherit;color:inherit}
 @media (pointer:coarse){input:not([type=range]):not([type=checkbox]):not([type=radio]),select,textarea{font-size:16px!important}}
 button{cursor:pointer;background:none;border:0;border-radius:0}
@@ -335,7 +336,7 @@ textarea,.inp{width:100%;background:transparent;border:1px solid var(--ink);padd
 
 /* Explore: crate flip (portrait) and spine shelf (landscape) */
 .mode{grid-template-columns:repeat(3,1fr)}
-.explore{position:fixed;inset:0;z-index:120;background:var(--bg);display:none;flex-direction:column;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.explore{position:fixed;inset:0;z-index:120;overflow:hidden;contain:layout paint;background:var(--bg);display:none;flex-direction:column;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .explore.open{display:flex}
 .ex-bar{display:flex;gap:6px;align-items:center;padding:calc(10px + env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 10px max(14px,env(safe-area-inset-left));border-bottom:3px solid var(--ink)}
 .ex-bar .search{flex:1;min-width:0;height:40px;padding:0 10px;font-size:16px}
@@ -345,7 +346,7 @@ textarea,.inp{width:100%;background:transparent;border:1px solid var(--ink);padd
 .explore[data-view="shelf"] .ex-bar>*{pointer-events:auto;background:var(--bg)}
 .explore[data-view="shelf"] #ex-q{display:none}
 .explore[data-view="shelf"] #ex-dice{margin-left:auto}
-.ex-stage{position:relative;flex:1;min-height:0;perspective:950px;-webkit-perspective:950px;overflow:hidden;touch-action:none;cursor:grab}
+.ex-stage{position:relative;flex:1;min-height:0;contain:layout paint;perspective:950px;-webkit-perspective:950px;overflow:hidden;touch-action:none;cursor:grab}
 .ex-stage:active{cursor:grabbing}
 .ex-stage[data-view="crate"]{perspective-origin:50% -25%}
 .ex-stage[data-view="shelf"]{perspective:none;-webkit-perspective:none}
@@ -1949,11 +1950,19 @@ function openExplore(){
   const ex=$('#explore'); ex.classList.add('open'); ex.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden';
   requestAnimationFrame(()=>exBuild());
 }
+/* iOS can leave the page zoomed out after Explore or a rotation: snap it back to 1x */
+function resetViewport(){
+  const m=document.querySelector('meta[name=viewport]'); if(!m)return; const c=m.content;
+  m.content=c.replace('maximum-scale=1,','maximum-scale=1.01,');
+  requestAnimationFrame(()=>{m.content=c; window.scrollTo(0,window.scrollY)});
+}
+addEventListener('orientationchange',()=>setTimeout(()=>{if(!EX.open)resetViewport()},350));
 function closeExplore(){
   EX.open=false; EX.lastId=EX.list[Math.round(EX.pos)]?.id||null;
   const ex=$('#explore'); ex.classList.remove('open'); ex.setAttribute('aria-hidden','true');
   EX.nodes.forEach(n=>n.remove()); EX.nodes.clear();
   if(!$('.sheet.open')&&!$('.modal.open')) document.body.style.overflow='';
+  resetViewport(); setTimeout(resetViewport,400);
 }
 let exdId=null;
 function exDetail(r){
