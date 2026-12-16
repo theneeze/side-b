@@ -373,7 +373,7 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center}
 .sh.sp code{margin-top:auto;flex:none;font:500 .85em ui-monospace,SFMono-Regular,Menlo,monospace;opacity:.7;letter-spacing:.02em}
 .sh.lt{height:auto;margin-top:calc(var(--ch) * -.5 - 30px);font-style:normal;font-size:16px;font-weight:500;color:var(--text2);white-space:nowrap}
 .ex-empty{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-weight:600}
-.ex-cap{text-align:center;padding:6px 16px 2px;line-height:1.15;min-height:64px}
+.ex-cap{text-align:center;padding:6px 16px 2px;line-height:1.15;min-height:64px;cursor:pointer}
 .ex-cap b{display:block;font-size:20px;font-weight:900;letter-spacing:-.02em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ex-cap span{display:block;font-size:14px;color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ex-cap i{display:block;font-style:normal;font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--muted);margin-top:3px}
@@ -1894,6 +1894,7 @@ function exGo(i,keepVel){
 }
 (function wireExplore(){
   const st=$('#ex-stage');
+  $('#ex-cap').addEventListener('click',()=>{const r=EX.list[Math.round(EX.pos)]; if(r)exDetail(r)});
   st.addEventListener('pointerdown',e=>{
     if(!EX.open||!EX.list.length)return;
     try{st.setPointerCapture(e.pointerId)}catch(_){}
@@ -1912,7 +1913,7 @@ function exGo(i,keepVel){
   });
   const end=(e,cancel)=>{
     const D=EX.drag; if(!D)return; EX.drag=null;
-    if(!D.moved){ if(!cancel){const nd=D.el&&D.el.closest&&D.el.closest('[data-i]'); if(nd){const i=+nd.dataset.i; if(i===Math.round(EX.pos))exDetail(EX.list[i]); else exGo(i)} else exGo(Math.round(EX.pos))} else exGo(Math.round(EX.pos)); exKick(); return }
+    if(!D.moved){ if(!cancel){const nd=D.el&&D.el.closest&&D.el.closest('[data-i]'); const ci=Math.round(EX.pos), near=Math.abs(D.x-st.getBoundingClientRect().left-EX.W/2)<EX.W*.16; if(nd&&+nd.dataset.i!==ci&&!(EX.view==='shelf'&&near)) exGo(+nd.dataset.i); else if(nd||near||EX.view==='crate') exDetail(EX.list[ci]); else exGo(ci)} else exGo(Math.round(EX.pos)); exKick(); return }
     const a=D.s[0], b=D.s[D.s.length-1], dt=Math.max(.016,(b.t-a.t)/1000), v=(b.p-a.p)/dt;
     const vv=clamp(v,-16,16); EX.vel=vv; exGo(Math.round(EX.pos+vv*.14),true);
   };
