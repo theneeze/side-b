@@ -336,7 +336,7 @@ textarea,.inp{width:100%;background:transparent;border:1px solid var(--ink);padd
 
 /* Explore: crate flip (portrait) and spine shelf (landscape) */
 .mode{grid-template-columns:repeat(3,1fr)}
-.explore{position:fixed;inset:0;z-index:120;overflow:hidden;contain:layout paint;background:var(--bg);display:none;flex-direction:column;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.explore{position:fixed;inset:0;z-index:120;background:var(--bg);display:none;flex-direction:column;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .explore.open{display:flex}
 .ex-bar{display:flex;gap:6px;align-items:center;padding:calc(10px + env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 10px max(14px,env(safe-area-inset-left));border-bottom:3px solid var(--ink)}
 .ex-bar .search{flex:1;min-width:0;height:40px;padding:0 10px;font-size:16px}
@@ -346,7 +346,7 @@ textarea,.inp{width:100%;background:transparent;border:1px solid var(--ink);padd
 .explore[data-view="shelf"] .ex-bar>*{pointer-events:auto;background:var(--bg)}
 .explore[data-view="shelf"] #ex-q{display:none}
 .explore[data-view="shelf"] #ex-dice{margin-left:auto}
-.ex-stage{position:relative;flex:1;min-height:0;contain:layout paint;perspective:950px;-webkit-perspective:950px;overflow:hidden;touch-action:none;cursor:grab}
+.ex-stage{position:relative;flex:1;min-height:0;perspective:950px;-webkit-perspective:950px;overflow:hidden;touch-action:none;cursor:grab}
 .ex-stage:active{cursor:grabbing}
 .ex-stage[data-view="crate"]{perspective-origin:50% -25%}
 .ex-stage[data-view="shelf"]{perspective:none;-webkit-perspective:none}
